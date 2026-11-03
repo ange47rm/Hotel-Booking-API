@@ -12,6 +12,18 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Web API
 builder.Services.AddControllers();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Bookio App (FE)", policy =>
+    {
+        policy
+            .WithOrigins("http://localhost:5173")
+            .AllowAnyHeader()
+            .AllowAnyMethod();
+    });
+});
+
 builder.Services.AddEndpointsApiExplorer(); // scans controllers/actions and builds the API description
 builder.Services.AddSwaggerGen(); // turns that description into the OpenAPI JSON document
 
@@ -43,6 +55,8 @@ app.UseSwagger();
 app.UseSwaggerUI();
 
 app.UseHttpsRedirection();
+
+app.UseCors("Bookio App (FE)"); // enable CORS policy defined above
 
 app.UseAuthorization();
 
