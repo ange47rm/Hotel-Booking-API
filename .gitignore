@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 # Local appsettings file that contains secrets
 appsettings.Development.json
+
+# VS Code C# Dev Tools - Auto-generated runners
+.vscodecsdt/Runners/
